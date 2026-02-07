@@ -1,20 +1,38 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+    <q-header class="portal-header" bordered>
       <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
+        <q-btn flat dense round icon="menu" color="grey-8" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title class="text-weight-bold">
+          {{ currentPageTitle }}
+        </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <q-space />
+
+        <div class="row items-center q-gutter-sm">
+          <span class="text-body2 text-grey-7 gt-xs">
+            {{ currentUser.firstName }} {{ currentUser.lastName }}
+          </span>
+          <q-avatar size="32px">
+            <img :src="currentUser.avatar" />
+          </q-avatar>
+        </div>
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> Essential Links </q-item-label>
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="portal-sidebar">
+      <div class="q-pa-md q-pb-sm">
+        <div class="text-h6 text-white text-weight-bold">Acme Portal</div>
+        <div class="text-caption" style="color: rgba(255, 255, 255, 0.4)">Internal Company Hub</div>
+      </div>
 
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
+      <q-separator dark class="q-my-sm" style="opacity: 0.1" />
+
+      <div class="sidebar-header">Navigation</div>
+
+      <q-list>
+        <NavigationLink v-for="link in navigationLinks" :key="link.to" v-bind="link" />
       </q-list>
     </q-drawer>
 
@@ -25,53 +43,48 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import EssentialLink from 'components/EssentialLink.vue'
+import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import NavigationLink from 'components/NavigationLink.vue'
+import { currentUser } from 'src/data/currentUser'
 
-const linksList = [
+const navigationLinks = [
   {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
+    title: 'Dashboard',
+    caption: 'Overview',
+    icon: 'dashboard',
+    to: '/',
+    exact: true,
   },
   {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
+    title: 'News',
+    caption: 'Company announcements',
+    icon: 'campaign',
+    to: '/news',
   },
   {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
+    title: 'Time Tracking',
+    caption: 'Log your hours',
+    icon: 'schedule',
+    to: '/time',
   },
   {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
+    title: 'Directory',
+    caption: 'Find colleagues',
+    icon: 'people',
+    to: '/directory',
   },
 ]
+
+const route = useRoute()
+
+const currentPageTitle = computed(() => {
+  const match = navigationLinks.find((link) => {
+    if (link.exact) return route.path === link.to
+    return route.path === link.to || route.path.startsWith(link.to + '/')
+  })
+  return match?.title ?? 'Acme Portal'
+})
 
 const leftDrawerOpen = ref(false)
 
