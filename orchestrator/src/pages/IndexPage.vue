@@ -66,7 +66,7 @@
               </q-item-section>
               <q-item-section side>
                 <q-item-label caption>
-                  {{ formatDate(post.publishedAt) }}
+                  {{ formatDateShort(post.publishedAt) }}
                 </q-item-label>
               </q-item-section>
             </q-item>
@@ -115,8 +115,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { currentUser } from 'src/data/currentUser'
-import { employees } from 'src/data/employees'
+import { currentUser, employees, formatDateShort } from '@acme/common'
 import { newsPosts } from 'src/data/news'
 import { timeEntries, getWeekTotal } from 'src/data/timeEntries'
 
@@ -135,11 +134,4 @@ const todayEntries = computed(() => {
 })
 
 const weekTotal = computed(() => getWeekTotal('2026-02-03'))
-
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
-}
 </script>

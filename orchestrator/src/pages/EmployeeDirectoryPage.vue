@@ -147,7 +147,7 @@
               </q-item-section>
               <q-item-section>
                 <q-item-label caption>Start Date</q-item-label>
-                <q-item-label>{{ formatDate(selectedEmployee.startDate) }}</q-item-label>
+                <q-item-label>{{ formatDateFull(selectedEmployee.startDate) }}</q-item-label>
               </q-item-section>
             </q-item>
           </q-list>
@@ -159,7 +159,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { employees, departments } from 'src/data/employees'
+import { employees, departments, formatDateFull } from '@acme/common'
 
 const search = ref('')
 const selectedDepartment = ref('all')
@@ -194,13 +194,5 @@ const filteredEmployees = computed(() => {
 function openDetail(employee) {
   selectedEmployee.value = employee
   detailOpen.value = true
-}
-
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
 }
 </script>

@@ -23,7 +23,7 @@
         </div>
 
         <div class="text-body2 q-mb-lg" style="color: var(--portal-text-muted)">
-          {{ formatDate(post.publishedAt) }}
+          {{ formatDateLong(post.publishedAt) }}
         </div>
 
         <div
@@ -62,22 +62,13 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getNewsById } from 'src/data/news'
-import { getEmployeeById } from 'src/data/employees'
+import { getEmployeeById, formatDateLong } from '@acme/common'
 
 const route = useRoute()
 
 const post = computed(() => getNewsById(Number(route.params.id)))
 
 const author = computed(() => (post.value ? getEmployeeById(post.value.authorId) : null))
-
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
 
 function categoryColor(category) {
   const colors = {

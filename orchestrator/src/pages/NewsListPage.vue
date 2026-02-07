@@ -88,7 +88,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { newsPosts, categories } from 'src/data/news'
-import { getEmployeeById } from 'src/data/employees'
+import { getEmployeeById, formatDate } from '@acme/common'
 
 const selectedCategory = ref('all')
 
@@ -116,14 +116,6 @@ function getAuthor(id) {
 function getAuthorName(id) {
   const author = getEmployeeById(id)
   return author ? `${author.firstName} ${author.lastName}` : 'Unknown'
-}
-
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
 }
 
 function categoryColor(category) {

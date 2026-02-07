@@ -27,7 +27,7 @@ A **Dashboard** ties everything together, pulling summary data from all three mo
 | Step | Description                                                                                                            | Status   |
 |------|------------------------------------------------------------------------------------------------------------------------|----------|
 | 1    | **Monolith** — All modules in a single Quasar (Vue 3 + Vite) application                                               | Done     |
-| 2    | **Extract shared module** — Pull shared types, user context, and design tokens into a common package                   | Upcoming |
+| 2    | **Extract shared module** — Pull shared types, user context, and design tokens into a common package                   | Done     |
 | 3    | **First remote: News** — Extract the News module into a standalone app exposed via Module Federation                   | Upcoming |
 | 4    | **Second remote: Time Tracking** — Extract Time Tracking into its own remote                                           | Upcoming |
 | 5    | **Third remote: Employee Directory** — Extract the Directory module                                                    | Upcoming |
@@ -38,6 +38,7 @@ A **Dashboard** ties everything together, pulling summary data from all three mo
 - **Vue 3** — Composition API
 - **Quasar** — UI component framework
 - **Vite** — Build tool
+- **Yarn Workspaces** — Monorepo package management
 - **Module Federation** — Runtime module sharing (upcoming)
 
 ## Getting Started
@@ -45,11 +46,11 @@ A **Dashboard** ties everything together, pulling summary data from all three mo
 ```bash
 # Prerequisites: Node.js >= 22
 
-# Install dependencies
-cd orchestrator
+# Install all workspace dependencies
 yarn install
 
 # Start the dev server
+cd orchestrator
 yarn quasar dev
 ```
 
@@ -59,14 +60,22 @@ The app will open at `http://localhost:9000`.
 
 ```
 micro-frontend/
-  orchestrator/          # Host/shell application (Quasar)
+  package.json             # Yarn workspaces root
+  common/                  # @acme/common — shared kernel
     src/
-      components/        # Shared UI components
-      css/               # Design system (CSS variables)
-      data/              # Mock data layer
-      layouts/           # App shell layout (sidebar, header)
-      pages/             # Page components per module
-      router/            # Route definitions
+      employees.js         # Employee data model and helpers
+      currentUser.js       # Current user context
+      formatDate.js        # Date formatting utilities
+      portal.css           # CSS design tokens and shared styles
+      index.js             # Barrel export
+  orchestrator/            # Host/shell application (Quasar)
+    src/
+      components/          # Shell UI components
+      css/                 # Imports common/portal.css
+      data/                # Module-specific data (news, time entries)
+      layouts/             # App shell layout (sidebar, header)
+      pages/               # Page components per module
+      router/              # Route definitions
 ```
 
 ## License

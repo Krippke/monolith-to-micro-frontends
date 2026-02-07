@@ -46,7 +46,7 @@
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import NavigationLink from 'components/NavigationLink.vue'
-import { currentUser } from 'src/data/currentUser'
+import { currentUser } from '@acme/common'
 
 const navigationLinks = [
   {
