@@ -53,10 +53,27 @@ export default defineConfig((/* ctx */) => {
       // polyfillModulePreload: true,
       // distDir
 
-      // extendViteConf (viteConf) {},
+      extendViteConf(viteConf) {
+        viteConf.build = viteConf.build || {}
+        viteConf.build.rollupOptions = viteConf.build.rollupOptions || {}
+        viteConf.build.rollupOptions.external = ['remote-time']
+
+        viteConf.optimizeDeps = viteConf.optimizeDeps || {}
+        viteConf.optimizeDeps.exclude = viteConf.optimizeDeps.exclude || []
+        viteConf.optimizeDeps.exclude.push('remote-time')
+      },
       // viteVuePluginOptions: {},
 
       vitePlugins: [
+        {
+          name: 'import-map-externals',
+          enforce: 'pre',
+          resolveId(source) {
+            if (source === 'remote-time') {
+              return { id: 'http://localhost:9002/src/main.js', external: true }
+            }
+          },
+        },
         [
           'vite-plugin-checker',
           {

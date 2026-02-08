@@ -3,10 +3,14 @@
   "workspaces": [
     "common",
     "orchestrator",
-    "remote-news"
+    "remote-news",
+    "remote-time"
   ],
   "scripts": {
     "dev:host": "yarn workspace orchestrator dev",
-    "dev:news": "yarn workspace remote-news dev"
+    "dev:news": "yarn workspace remote-news dev",
+    "dev:time": "yarn workspace remote-time dev",
+    "build:time": "yarn workspace remote-time build",
+    "preview:time": "yarn workspace remote-time preview"
   }
 }

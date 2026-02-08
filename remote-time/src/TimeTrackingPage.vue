@@ -1,5 +1,5 @@
 <template>
-  <q-page padding>
+  <div>
     <div class="q-mb-lg">
       <div class="portal-page-title">Time Tracking</div>
       <div class="portal-page-subtitle">Log and review your working hours.</div>
@@ -101,12 +101,12 @@
         </template>
       </q-table>
     </div>
-  </q-page>
+  </div>
 </template>
 
 <script setup>
 import { ref, computed, reactive } from 'vue'
-import { timeEntries, addTimeEntry, projects } from 'src/data/timeEntries'
+import { timeEntries, addTimeEntry, projects } from './data/timeEntries'
 
 const showForm = ref(false)
 

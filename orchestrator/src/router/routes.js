@@ -6,7 +6,7 @@ const routes = [
       { path: '', component: () => import('pages/IndexPage.vue') },
       {
         path: 'time',
-        component: () => import('pages/TimeTrackingPage.vue'),
+        component: () => import('pages/RemoteTimeHost.vue'),
       },
       {
         path: 'directory',
