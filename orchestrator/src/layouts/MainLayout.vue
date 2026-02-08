@@ -32,7 +32,7 @@
       <div class="sidebar-header">Navigation</div>
 
       <q-list>
-        <NavigationLink v-for="link in navigationLinks" :key="link.to" v-bind="link" />
+        <NavigationLink v-for="link in navigationLinks" :key="link.path" v-bind="link" />
       </q-list>
     </q-drawer>
 
@@ -46,42 +46,14 @@
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import NavigationLink from 'components/NavigationLink.vue'
-import { currentUser } from '@acme/common'
-
-const navigationLinks = [
-  {
-    title: 'Dashboard',
-    caption: 'Overview',
-    icon: 'dashboard',
-    to: '/',
-    exact: true,
-  },
-  {
-    title: 'News',
-    caption: 'Company announcements',
-    icon: 'campaign',
-    to: '/news',
-  },
-  {
-    title: 'Time Tracking',
-    caption: 'Log your hours',
-    icon: 'schedule',
-    to: '/time',
-  },
-  {
-    title: 'Directory',
-    caption: 'Find colleagues',
-    icon: 'people',
-    to: '/directory',
-  },
-]
+import { currentUser, navigationLinks } from '@acme/common'
 
 const route = useRoute()
 
 const currentPageTitle = computed(() => {
   const match = navigationLinks.find((link) => {
-    if (link.exact) return route.path === link.to
-    return route.path === link.to || route.path.startsWith(link.to + '/')
+    if (link.path === '/') return route.path === '/'
+    return route.path === link.path || route.path.startsWith(link.path + '/')
   })
   return match?.title ?? 'Acme Portal'
 })

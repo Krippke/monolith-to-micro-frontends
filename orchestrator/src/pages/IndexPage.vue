@@ -45,7 +45,7 @@
             <q-icon name="campaign" size="20px" color="amber-8" class="q-mr-sm" />
             <span class="text-subtitle1 text-weight-bold">Latest News</span>
             <q-space />
-            <q-btn flat dense label="View All" color="amber-9" to="/news" />
+            <q-btn flat dense label="View All" color="amber-9" :href="newsBase + '/news'" />
           </div>
 
           <q-list separator>
@@ -53,7 +53,7 @@
               v-for="post in recentNews"
               :key="post.id"
               clickable
-              :to="`/news/${post.id}`"
+              :href="`${newsBase}/news/${post.id}`"
               class="q-px-none"
             >
               <q-item-section>
@@ -116,6 +116,8 @@
 <script setup>
 import { computed } from 'vue'
 import { currentUser, employees, formatDateShort } from '@acme/common'
+
+const newsBase = import.meta.env.VITE_NEWS_BASE || ''
 import { newsPosts } from 'src/data/news'
 import { timeEntries, getWeekTotal } from 'src/data/timeEntries'
 

@@ -22,7 +22,7 @@
     <div v-if="featuredPost" class="q-mb-lg">
       <div
         class="portal-card portal-card--news q-pa-lg cursor-pointer"
-        @click="$router.push(`/news/${featuredPost.id}`)"
+        @click="$router.push(`/${featuredPost.id}`)"
       >
         <q-badge color="amber-8" label="Featured" class="q-mb-sm" />
         <div class="text-h5 text-weight-bold q-mb-sm">
@@ -49,7 +49,7 @@
       <div v-for="post in regularPosts" :key="post.id" class="col-12 col-sm-6">
         <div
           class="portal-card portal-card--news q-pa-lg cursor-pointer full-height"
-          @click="$router.push(`/news/${post.id}`)"
+          @click="$router.push(`/${post.id}`)"
         >
           <q-badge
             :color="categoryColor(post.category)"
@@ -87,7 +87,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { newsPosts, categories } from 'src/data/news'
+import { newsPosts, categories } from '../data/news.js'
 import { getEmployeeById, formatDate } from '@acme/common'
 
 const selectedCategory = ref('all')

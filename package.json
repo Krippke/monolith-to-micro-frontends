@@ -2,6 +2,11 @@
   "private": true,
   "workspaces": [
     "common",
-    "orchestrator"
-  ]
+    "orchestrator",
+    "remote-news"
+  ],
+  "scripts": {
+    "dev:host": "yarn workspace orchestrator dev",
+    "dev:news": "yarn workspace remote-news dev"
+  }
 }

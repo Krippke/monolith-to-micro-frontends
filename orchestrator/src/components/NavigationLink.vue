@@ -1,5 +1,5 @@
 <template>
-  <q-item clickable :to="to" :class="{ 'nav-active': isActive }">
+  <q-item clickable v-bind="linkProps" :class="{ 'nav-active': isActive }">
     <q-item-section v-if="icon" avatar>
       <q-icon :name="icon" />
     </q-item-section>
@@ -15,18 +15,31 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
+const MY_APP = 'host'
+const newsBase = import.meta.env.VITE_NEWS_BASE || ''
+
 const props = defineProps({
   title: { type: String, required: true },
   caption: { type: String, default: '' },
   icon: { type: String, default: '' },
-  to: { type: String, required: true },
-  exact: { type: Boolean, default: false },
+  path: { type: String, required: true },
+  app: { type: String, required: true },
 })
 
 const route = useRoute()
 
+const isLocal = computed(() => props.app === MY_APP)
+
+const linkProps = computed(() => {
+  if (isLocal.value) {
+    return { to: props.path }
+  }
+  return { href: newsBase + props.path }
+})
+
 const isActive = computed(() => {
-  if (props.exact) return route.path === props.to
-  return route.path === props.to || route.path.startsWith(props.to + '/')
+  if (!isLocal.value) return false
+  if (props.path === '/') return route.path === '/'
+  return route.path === props.path || route.path.startsWith(props.path + '/')
 })
 </script>

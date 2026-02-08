@@ -8,7 +8,7 @@
         label="Back to News"
         color="grey-7"
         class="q-mb-md"
-        to="/news"
+        to="/"
       />
 
       <div class="portal-card portal-card--news q-pa-xl" style="max-width: 720px">
@@ -53,7 +53,7 @@
     <div v-else class="text-center q-pa-xl">
       <q-icon name="article" size="48px" color="grey-4" />
       <div class="text-body1 text-grey-5 q-mt-md">Post not found.</div>
-      <q-btn flat label="Back to News" color="amber-9" to="/news" class="q-mt-sm" />
+      <q-btn flat label="Back to News" color="amber-9" to="/" class="q-mt-sm" />
     </div>
   </q-page>
 </template>
@@ -61,7 +61,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { getNewsById } from 'src/data/news'
+import { getNewsById } from '../data/news.js'
 import { getEmployeeById, formatDateLong } from '@acme/common'
 
 const route = useRoute()
