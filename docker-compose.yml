@@ -1,0 +1,26 @@
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+
+  remote-news:
+    build:
+      context: .
+      dockerfile: remote-news/Dockerfile
+
+  remote-time:
+    build:
+      context: .
+      dockerfile: remote-time/Dockerfile
+
+  proxy:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - orchestrator
+      - remote-news
+      - remote-time

@@ -7,6 +7,9 @@ export default defineConfig({
     vue({ template: { transformAssetUrls } }),
     quasar(),
   ],
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   build: {
     lib: {
       entry: 'src/main.js',
